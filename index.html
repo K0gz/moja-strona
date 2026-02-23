@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>freehug</title>
+
+<style>
+body {
+  background: #ffd6e7;
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* serduszkowe tło */
+#hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bg-heart {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.8;
+}
+
+/* przycisk */
+button {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20px 40px;
+  font-size: 28px;
+  background: #ff6fa5;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+/* popup */
+#popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.2);
+}
+
+#popup img {
+  width: 220px;
+}
+
+#text {
+  font-size: 22px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts-bg"></div>
+
+<button onclick="sendHug()">FREE HUG 💗</button>
+
+<div id="popup">
+  <img src="hug.gif">
+  <div id="text"></div>
+</div>
+
+<script>
+const messages = [
+  "może internetowy, ale pełen ciepła 💗",
+  "specjalnie dla ciebie <3",
+  "jesteś wspaniały 🧸",
+  "jesteś ważny 💞",
+  "nie wyobrażam sobie dnia bez ciebie ✨"
+];
+
+const hearts = ["💗","💖","💘","💝","💞","💕","❤️"];
+
+/* tworzymy tło z serduszek */
+const bg = document.getElementById("hearts-bg");
+
+for (let i = 0; i < 120; i++) {
+  const heart = document.createElement("div");
+  heart.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+  heart.className = "bg-heart";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.top = Math.random() * 100 + "vh";
+  heart.style.fontSize = (18 + Math.random() * 40) + "px";
+
+  bg.appendChild(heart);
+}
+
+function sendHug() {
+
+  const popup = document.getElementById("popup");
+  popup.style.display = "block";
+
+  const text = messages[Math.floor(Math.random() * messages.length)];
+  document.getElementById("text").innerText = text;
+
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 5000);
+}
+</script>
+
+</body>
+</html>
